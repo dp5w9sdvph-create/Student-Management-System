@@ -1,17 +1,18 @@
-let students = [];
+const form = document.getElementById("studentForm");
+const studentList = document.getElementById("studentList");
 
-function addStudent(name, registrationNumber, course) {
-    let student = {
-        name: name,
-        registrationNumber: registrationNumber,
-        course: course
-    };
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-    students.push(student);
+    const name = document.getElementById("name").value;
+    const regNumber = document.getElementById("regNumber").value;
+    const course = document.getElementById("course").value;
 
-    console.log("Student added successfully!");
-}
+    const student = document.createElement("li");
 
-addStudent("Ibrahim", "BCS-001", "Computer Science");
+    student.textContent = name + " - " + regNumber + " - " + course;
 
-console.log(students);
+    studentList.appendChild(student);
+
+    form.reset();
+});
